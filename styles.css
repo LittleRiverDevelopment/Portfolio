@@ -185,27 +185,6 @@ a[aria-disabled="true"] {
   color: var(--text);
 }
 
-.nav-btn {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.45rem 0.95rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--text);
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: var(--surface);
-}
-
-.nav-btn:hover {
-  color: var(--accent);
-  border-color: var(--accent-dim);
-  background: var(--accent-glow);
-  text-decoration: none;
-  box-shadow: 0 0 24px var(--accent-glow);
-}
-
 main {
   flex: 1;
   padding: calc(
@@ -524,7 +503,6 @@ main {
 
   a,
   .project,
-  .nav-btn,
   .pill,
   .project-preview,
   .project-preview img {
