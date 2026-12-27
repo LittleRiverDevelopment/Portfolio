@@ -283,12 +283,27 @@ main {
   font-weight: 400;
 }
 
-.work-title {
+.work-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
   margin: 0 0 1.25rem;
+}
+
+.work-title {
+  margin: 0;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.work-hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
   color: var(--text-soft);
 }
 
@@ -348,7 +363,7 @@ main {
 .project {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 0;
   padding: 1.5rem 1.5rem;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -357,20 +372,30 @@ main {
     transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.project:hover {
+.project:hover,
+.project:focus-within {
   border-color: var(--border-strong);
   background: var(--surface-hover);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
   transform: translateY(-2px);
 }
 
+.project-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
 @media (min-width: 540px) {
   .project {
+    padding: 1.65rem 1.75rem;
+  }
+
+  .project-row {
     flex-direction: row;
     align-items: flex-start;
     justify-content: space-between;
     gap: 1.75rem;
-    padding: 1.65rem 1.75rem;
   }
 }
 
@@ -454,6 +479,44 @@ main {
   background: rgba(255, 255, 255, 0.04);
 }
 
+.project-preview {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s ease;
+}
+
+.project:hover .project-preview,
+.project:focus-within .project-preview {
+  grid-template-rows: 1fr;
+}
+
+.project-preview-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.project-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  margin-top: 1.15rem;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #0c0c0e;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.24s ease 0.04s, transform 0.24s ease 0.04s;
+}
+
+.project:hover .project-preview img,
+.project:focus-within .project-preview img {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -462,11 +525,18 @@ main {
   a,
   .project,
   .nav-btn,
-  .pill {
+  .pill,
+  .project-preview,
+  .project-preview img {
     transition: none;
   }
 
-  .project:hover {
+  .project:hover,
+  .project:focus-within {
+    transform: none;
+  }
+
+  .project-preview img {
     transform: none;
   }
 }
